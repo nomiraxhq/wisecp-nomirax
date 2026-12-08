@@ -13,12 +13,12 @@
 
 ## How it works
 
-- A customer opens a ticket or replies in WiseCP (client area, e-mail, guest link) → the ticket appears in NomiraX within a minute.
-- An agent replies in NomiraX → the reply is posted to the WiseCP ticket as a staff reply **with the agent's name as its author**, and WiseCP sends its usual "Ticket Answered" notice to the customer.
+- When a customer opens a ticket or replies in WiseCP (client area, e-mail, guest link), the ticket appears in NomiraX within a minute.
+- When an agent replies in NomiraX, the reply is posted to the WiseCP ticket as a staff reply **with the agent's name as its author**, and WiseCP sends its usual "Ticket Answered" notice to the customer.
 - The service the customer picked for the ticket (product, domain, status) is sent along and shown in NomiraX next to the ticket number.
 - Closing and reopening stay in step both ways; a department change in WiseCP moves the ticket to the mapped NomiraX queue; a ticket deleted in WiseCP is closed (not deleted) in NomiraX.
 
-The module works **only with an API key issued in NomiraX** (Integrations → WiseCP). Every call in both directions is signed with it (HMAC-SHA256 over `{timestamp}.{body}`). Inside WiseCP the module uses WiseCP's own documented admin REST API with a WiseCP API key you create; that key never leaves your server.
+The module works **only with an API key issued in NomiraX** (Integrations / WiseCP). Every call in both directions is signed with it (HMAC-SHA256 over `{timestamp}.{body}`). Inside WiseCP the module uses WiseCP's own documented admin REST API with a WiseCP API key you create; that key never leaves your server.
 
 ## Requirements
 
@@ -29,8 +29,8 @@ The module works **only with an API key issued in NomiraX** (Integrations → Wi
 
 ## Installation
 
-1. **NomiraX:** open *Integrations → WiseCP*, connect your panel, and copy the **NomiraX address** and the **API key** (it starts with `nxp_` and is shown once).
-2. **WiseCP API key:** *Settings → API Credentials*: create an admin key with the scopes `Tickets/*` and `Clients/*`, owned by a staff account that may answer tickets.
+1. **NomiraX:** open *Integrations / WiseCP*, connect your panel, and copy the **NomiraX address** and the **API key** (it starts with `nxp_` and is shown once).
+2. **WiseCP API key:** *Settings / API Credentials*: create an admin key with the scopes `Tickets/*` and `Clients/*`, owned by a staff account that may answer tickets.
 3. Upload `coremio/modules/Addons/NomiraX` to the same path in your WiseCP (or zip that folder and upload it in the panel).
 4. Enable **NomiraX** under *Addons* and open its settings: NomiraX address, NomiraX API key, this WiseCP's https address, the WiseCP API key, optionally the department IDs to send.
 5. Open the module's page and press **Test connection**. NomiraX receives your staff list, departments and the reply address.
@@ -58,8 +58,8 @@ Its runtime state lives in `storage/` inside the module folder (outbox, acknowle
 
 ### Kurulum
 
-1. **NomiraX:** *Entegrasyonlar → WiseCP*'yi açın, panelinizi bağlayın; NomiraX adresini ve API anahtarını (`nxp_`) kopyalayın.
-2. **WiseCP:** *Ayarlar → API Kimlik Bilgileri*'nde `Tickets/*` ve `Clients/*` yetkili bir yönetici anahtarı oluşturun.
+1. **NomiraX:** *Entegrasyonlar / WiseCP*'yi açın, panelinizi bağlayın; NomiraX adresini ve API anahtarını (`nxp_`) kopyalayın.
+2. **WiseCP:** *Ayarlar / API Kimlik Bilgileri*'nde `Tickets/*` ve `Clients/*` yetkili bir yönetici anahtarı oluşturun.
 3. `coremio/modules/Addons/NomiraX` klasörünü WiseCP'nize yükleyin, eklentiyi etkinleştirip ayarlarını girin.
 4. Modül sayfasında **Test connection**'a basın; NomiraX'te personel ve departman eşlemelerini yapın.
 
